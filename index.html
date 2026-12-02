@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#170d35">
+  <title>Memory Card Game — Celestial Match</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Celestial Match beranda">
+        <span class="brand-mark">✦</span><span>CELESTIAL <b>MATCH</b></span>
+      </a>
+      <button class="icon-button" id="soundToggle" aria-label="Aktifkan atau matikan suara">♫</button>
+    </header>
+
+    <section class="screen active" id="homeScreen">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> MINI GAME EDUKASI <span></span></div>
+        <h1>Memory Card<br><em>Game</em></h1>
+        <p class="lead">Asah ingatanmu, temukan semua pasangan, dan kumpulkan bintang sebanyak mungkin!</p>
+        <div class="home-actions">
+          <button class="primary-button" id="startButton">✦ Mulai Bermain</button>
+          <button class="secondary-button" id="howButton">Cara Bermain</button>
+        </div>
+        <div class="mini-stats">
+          <div><strong>12</strong><span>Pasangan kartu</span></div>
+          <div><strong>60</strong><span>Detik tantangan</span></div>
+          <div><strong>∞</strong><span>Keseruan</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="moon">☾</div>
+        <img src="assets/images/hero-memory.png" alt="Ilustrasi fantasi ungu untuk Memory Card Game">
+        <div class="art-caption">✧ Find your matching stars ✧</div>
+      </div>
+    </section>
+
+    <section class="screen game-screen" id="gameScreen">
+      <div class="game-heading">
+        <div><div class="eyebrow">CELESTIAL CHALLENGE</div><h2>Temukan Pasangannya!</h2></div>
+        <button class="text-button" id="homeButton">← Beranda</button>
+      </div>
+      <div class="dashboard">
+        <div class="stat-card"><span class="stat-icon">★</span><div><small>SKOR</small><strong id="score">0</strong></div></div>
+        <div class="stat-card"><span class="stat-icon">◷</span><div><small>WAKTU</small><strong id="timer">01:00</strong></div></div>
+        <div class="stat-card"><span class="stat-icon">♧</span><div><small>COCOK</small><strong id="matched">0 / 12</strong></div></div>
+        <button class="restart-button" id="restartButton" title="Mulai ulang">↻</button>
+      </div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+      <p class="game-hint" id="gameHint">Pilih dua kartu dan temukan gambar yang sama.</p>
+      <div class="card-grid" id="cardGrid" aria-label="Papan kartu memory"></div>
+    </section>
+
+    <section class="screen result-screen" id="resultScreen">
+      <div class="result-orbit">✧</div>
+      <div class="result-icon" id="resultIcon">🏆</div>
+      <div class="eyebrow">PERMAINAN SELESAI</div>
+      <h2 id="resultTitle">Luar biasa!</h2>
+      <p id="resultMessage">Kamu berhasil menemukan semua pasangan.</p>
+      <div class="result-stats">
+        <div><small>SKOR AKHIR</small><strong id="finalScore">0</strong></div>
+        <div><small>WAKTU</small><strong id="finalTime">00:00</strong></div>
+        <div><small>LANGKAH</small><strong id="finalMoves">0</strong></div>
+      </div>
+      <button class="primary-button" id="playAgainButton">✦ Main Lagi</button>
+      <button class="secondary-button" id="resultHomeButton">Kembali ke Beranda</button>
+    </section>
+
+    <footer>Made with ✦ • Memory Card Game • HTML, CSS & JavaScript</footer>
+  </main>
+
+  <dialog id="instructionsDialog">
+    <button class="dialog-close" id="closeDialog" aria-label="Tutup">×</button>
+    <div class="dialog-symbol">✧</div>
+    <div class="eyebrow">PETUNJUK PERMAINAN</div>
+    <h2>Cara Bermain</h2>
+    <ol>
+      <li>Klik tombol <b>Mulai Bermain</b> untuk memulai.</li>
+      <li>Pilih dua kartu untuk membuka gambarnya.</li>
+      <li>Jika gambarnya sama, pasangan akan tetap terbuka dan skor bertambah.</li>
+      <li>Jika berbeda, kartu akan tertutup kembali.</li>
+      <li>Temukan 12 pasangan sebelum waktu 60 detik habis!</li>
+    </ol>
+    <button class="primary-button" id="gotItButton">Mengerti, mulai!</button>
+  </dialog>
+  <script src="js/script.js"></script>
+</body>
+</html>
